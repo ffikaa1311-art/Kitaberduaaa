@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>September - Oktober 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { align-items: flex-start; overflow-y: auto; padding: 36px 20px; }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(15, 38, 74, 0.2);
+      text-align: left;
+    }
+    .center { text-align: center; }
+    .tag { font-size: 12px; font-weight: 600; color: #2b5f9e; margin-bottom: 8px; }
+    .card-box h1 { font-size: 24px; color: #16335b; margin-bottom: 6px; }
+
+    .story {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #365070 !important;
+      margin: 0;
+    }
+
+    /* Slider */
+    .media-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #152d52;
+      border: 1px solid #c9def2;
+      margin-bottom: 10px;
+      touch-action: pan-y;
+    }
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(15, 38, 74, 0.65);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #bdd4ec;
+      cursor: pointer;
+    }
+    .slide-dot.active {
+      width: 20px;
+      background: #2b5f9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <section class="card-box center">
+      <div class="badge">SEPTEMBER - OKTOBER 2025</div>
+      <h1>Pergi Sama Sama</h1>
+      <p class="subtitle" style="margin-bottom:0;">Sama sama pergi kemana yaa.</p>
+    </section>
+
+    <!-- Bagan 1: September (Slider 3 Foto + Sinkron Tanggal & Paragraf) -->
+    <section class="card-box">
+      <div class="tag" id="septemberTag">9 September 2025</div>
+
+      <div class="media-slider" id="septemberSlider">
+        <div class="slides-track">
+          <div class="slide-item">
+            <img src="2025/mieayam.jpg" alt="9 September 2025 - Mie Ayam" />
+          </div>
+          <div class="slide-item">
+            <img src="2025/diantar125.jpg" alt="27 September 2025 - Pertama Kali Dianter" />
+          </div>
+          <div class="slide-item">
+            <img src="2025/POV125.jpg" alt="27 September 2025 - POV" />
+          </div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="septemberDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 3"></button>
+      </div>
+
+      <p class="story" id="septemberStory">
+        FIRST TIME makan mie ayam barenggg bener bener first sepulang sekolah ╥﹏╥. Mie ayamnya enakkk aku sukaa. Terimakasih buat ajakan pertama makan bareng ヾ(＾-＾)ノ.
+      </p>
+    </section>
+
+    <!-- Bagan 2: Oktober (Slider 2 Foto + Sinkron Tanggal & Paragraf) -->
+    <section class="card-box">
+      <div class="tag" id="oktoberTag">2 Oktober 2025</div>
+
+      <div class="media-slider" id="oktoberSlider">
+        <div class="slides-track">
+          <div class="slide-item">
+            <img src="2025/batik.jpg" alt="2 Oktober 2025 - Batik" />
+          </div>
+          <div class="slide-item">
+            <img src="2025/diantar225.jpg" alt="13 Oktober 2025 - Dianter Kedua Kali" />
+          </div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="oktoberDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+      </div>
+
+      <p class="story" id="oktoberStory">
+        BERBATIK. Selamat hari batikk. Warnanya dipilih hitamm biar senada hahaha. foto sepulang sekolah habis dari sanggar difotoin sama alif, wkwkw. terimakasih alif udah fotoin di hari batik ini. Terima kasih buat ajakan fotonyaaa ヾ(＾-＾)ノ.
+      </p>
+    </section>
+
+    <a href="2025.html" class="btn-primary" style="text-align:center; text-decoration:none;">
+      ← Kembali ke 2025
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      function initSlider(config) {
+        const slider = document.getElementById(config.sliderId);
+        const dotsWrap = document.getElementById(config.dotsId);
+        const storyEl = document.getElementById(config.storyId);
+        const tagEl = document.getElementById(config.tagId);
+        if (!slider || !dotsWrap || !storyEl) return;
+
+        const track = slider.querySelector('.slides-track');
+        const slides = track ? track.children : [];
+        const dots = dotsWrap.querySelectorAll('.slide-dot');
+        const prevBtn = slider.querySelector('.prev');
+        const nextBtn = slider.querySelector('.next');
+        let index = 0;
+        let startX = 0;
+
+        function goTo(nextIndex) {
+          if (!track || !slides.length) return;
+          index = (nextIndex + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (index * 100) + '%)';
+          dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+          if (config.dates && tagEl) tagEl.textContent = config.dates[index] || '';
+          if (config.stories) storyEl.textContent = config.stories[index] || '';
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goTo(index + 1));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+        slider.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        slider.addEventListener('touchend', (e) => {
+          const diffX = e.changedTouches[0].clientX - startX;
+          if (Math.abs(diffX) > 40) {
+            goTo(diffX < 0 ? index + 1 : index - 1);
+          }
+        }, { passive: true });
+      }
+
+      initSlider({
+        sliderId: 'septemberSlider',
+        dotsId: 'septemberDots',
+        tagId: 'septemberTag',
+        storyId: 'septemberStory',
+        dates: [
+          '9 September 2025',
+          '27 September 2025',
+          '27 September 2025'
+        ],
+        stories: [
+          'FIRST TIME makan mie ayam barenggg bener bener first sepulang sekolah ╥﹏╥. Mie ayamnya enakkk aku sukaa. Terimakasih buat ajakan pertama makan bareng ヾ(＾-＾)ノ.',
+          'Pertama kali dianter. JUJURRR canggung jugaa ╥﹏╥ , ini kita sepanjang perjalanan ngga begitu banyak ngobrol, ngomong ala kadarnya juga. Tapi terimakasih udah mau nganter aku beli skincare sama parfum terus pulangnya kita beli mie ayamm nyam nyam nyammm (≧∇≦)/.',
+          'Ini POV dia, ternyata aku dipaparazi hmmzzzzzz, jadi maluuu.(⁠⁠ꈍ⁠ᴗ⁠ꈍ⁠)'
+        ]
+      });
+
+      initSlider({
+        sliderId: 'oktoberSlider',
+        dotsId: 'oktoberDots',
+        tagId: 'oktoberTag',
+        storyId: 'oktoberStory',
+        dates: [
+          '2 Oktober 2025',
+          '13 Oktober 2025'
+        ],
+        stories: [
+          'BERBATIK. Selamat hari batikk. Warnanya dipilih hitamm biar senada hahaha. foto sepulang sekolah habis dari sanggar difotoin sama alif, wkwkw. terimakasih alif udah fotoin di hari batik ini. Terima kasih buat ajakan fotonyaaa ヾ(＾-＾)ノ.',
+          'Dianterr kedua kalii beli kadonya temenkuu ╥﹏╥. Aku dianter sepulang sekolah terus beli kadonya di ratu paksi dan pulangnya hampir malem. Terimakasih banyak udah nganter aku, sangat berkesann(⁠｡⁠•̀⁠ᴗ⁠-⁠)⁠✧'
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

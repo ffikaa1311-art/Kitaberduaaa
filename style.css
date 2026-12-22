@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Gradasi terinspirasi dari foto biru langit + biru tua elegan */
+  background: linear-gradient(160deg, #1b3b6f 0%, #4b7bb5 45%, #8bbde6 80%, #d4e8f7 100%);
+  overflow: hidden;
+  padding: 20px;
+  color: #162a4a;
+}
+
+/* Dekorasi lingkaran lembut di background biar ga sepi */
+.bg-shapes {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  animation: float 8s ease-in-out infinite;
+}
+
+.shape.s1 { width: 180px; height: 180px; top: -40px; left: -40px; animation-delay: 0s; }
+.shape.s2 { width: 120px; height: 120px; bottom: 10%; right: -20px; animation-delay: 2s; }
+.shape.s3 { width: 80px; height: 80px; top: 25%; right: 15%; animation-delay: 4s; }
+.shape.s4 { width: 60px; height: 60px; bottom: 20%; left: 12%; animation-delay: 1s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+/* Kartu utama */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 26px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(15, 38, 74, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #e3f0fb;
+  color: #214e87;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+
+.icon-wrap {
+  font-size: 40px;
+  margin-bottom: 12px;
+  animation: pulse 2.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+h1 {
+  font-size: 24px;
+  color: #16335b;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+p.subtitle {
+  font-size: 14px;
+  color: #4b6587;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Tombol utama */
+.btn-primary {
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #214e87, #4b86c8);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(33, 78, 135, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(33, 78, 135, 0.4);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Tombol kembali (teks) */
+.btn-link {
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: #4b6587;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Input password */
+.input-group {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2px solid #c5daf0;
+  background: #f5f9fd;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 3px;
+  color: #16335b;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #356bb0;
+  background: #ffffff;
+}
+
+.hint {
+  font-size: 12px;
+  color: #5c789a;
+  margin-bottom: 18px;
+}
+
+.error-msg {
+  color: #c93b4b;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 20px;
+  margin-bottom: 10px;
+}
+
+/* Sembunyikan / tampilkan bagian */
+.hidden {
+  display: none;
+}
+
+/* Animasi getar saat password salah */
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* Tampilan di layar HP yang lebih kecil */
+@media (max-width: 480px) {
+  .card {
+    padding: 30px 22px;
+    border-radius: 22px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+}

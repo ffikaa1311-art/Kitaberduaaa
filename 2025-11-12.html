@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>November - Desember 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { align-items: flex-start; overflow-y: auto; padding: 36px 20px; }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(15, 38, 74, 0.2);
+      text-align: left;
+    }
+    .center { text-align: center; }
+    .tag { font-size: 12px; font-weight: 600; color: #2b5f9e; margin-bottom: 8px; }
+    .card-box h1 { font-size: 24px; color: #16335b; margin-bottom: 6px; }
+
+    /* November: frame mengikuti bentuk asli foto */
+    .photo-frame-auto {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e3f0fb;
+      border: 1px solid #c9def2;
+      margin-bottom: 10px;
+    }
+    .photo-frame-auto img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .story {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #365070 !important;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    /* Slider Desember (10 slide) */
+    .media-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #152d52;
+      border: 1px solid #c9def2;
+      margin-bottom: 10px;
+      touch-action: pan-y;
+    }
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(15, 38, 74, 0.65);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+    .slide-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #bdd4ec;
+      cursor: pointer;
+    }
+    .slide-dot.active {
+      width: 18px;
+      background: #2b5f9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <section class="card-box center">
+      <div class="badge">NOVEMBER - DESEMBER 2025</div>
+      <h1>Penutup Tahun</h1>
+      <p class="subtitle" style="margin-bottom:0;">Dari obrolan kecil sampai jadi cerita paling berkesan.</p>
+    </section>
+
+    <!-- Bagan 1: November -->
+    <section class="card-box">
+      <div class="tag">November 2025</div>
+      <div class="photo-frame-auto">
+        <img src="2025/november.jpg" alt="November 2025" />
+      </div>
+      <p class="story">November ini kita ngga ketemu karena ada kesibukan masing masing sama ngga hal yang bikin ketemu juga, tapi ada hal bikinn gemesss obrolan kitaa hahahaa  (⁠⁠ꈍ⁠ᴗ⁠ꈍ⁠)</p>
+    </section>
+
+    <!-- Bagan 2: Desember (10 Slide) -->
+    <section class="card-box">
+      <div class="tag" id="desemberTag">10 Desember 2025</div>
+
+      <div class="media-slider" id="desemberSlider">
+        <div class="slides-track">
+          <div class="slide-item"><img src="2025/10des1.jpg" alt="10 Desember 2025 - Slide 1" /></div>
+          <div class="slide-item"><img src="2025/10des2.jpg" alt="10 Desember 2025 - Slide 2" /></div>
+          <div class="slide-item"><img src="2025/12des1.jpg" alt="11 Desember 2025 - Slide 3" /></div>
+          <div class="slide-item"><img src="2025/12des2.jpg" alt="11 Desember 2025 - Slide 4" /></div>
+          <div class="slide-item"><img src="2025/12des3.jpg" alt="11 Desember 2025 - Slide 5" /></div>
+          <div class="slide-item"><img src="2025/bunga.jpg" alt="20 Desember 2025 - Bunga" /></div>
+          <div class="slide-item"><img src="2025/gacoan.jpg" alt="20 Desember 2025 - Gacoan" /></div>
+          <div class="slide-item"><img src="2025/dpmall.jpg" alt="20 Desember 2025 - DP Mall" /></div>
+          <div class="slide-item"><img src="2025/dp2.jpg" alt="20 Desember 2025 - DP Mall 2" /></div>
+          <div class="slide-item"><img src="2025/25des.jpg" alt="25 Desember 2025" /></div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="desemberDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 3"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 4"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 5"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 6"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 7"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 8"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 9"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 10"></button>
+      </div>
+
+      <p class="story" id="desemberStory"></p>
+    </section>
+
+    <a href="2025.html" class="btn-primary" style="text-align:center; text-decoration:none;">
+      ← Kembali ke 2025
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('desemberSlider');
+      const dotsWrap = document.getElementById('desemberDots');
+      const tagEl = document.getElementById('desemberTag');
+      const storyEl = document.getElementById('desemberStory');
+      if (!slider || !dotsWrap || !storyEl) return;
+
+      const track = slider.querySelector('.slides-track');
+      const slides = track ? track.children : [];
+      const dots = dotsWrap.querySelectorAll('.slide-dot');
+      const prevBtn = slider.querySelector('.prev');
+      const nextBtn = slider.querySelector('.next');
+
+      const skafestD2 = 'SKAFEST D2\nini foto setelah dia tampil, ku akui KERENNN haha. Aku ikut bangga atas penampilannya(☆▽☆),kita juga ada foto di welcome gate tapi terlalu kecill foto kita (╯︵╰,)';
+      const skafestD3 = 'SKAFEST D3\ndijemput sekalian dianter pulang (-^〇^-) sebelum pulang foto dulu karena habis konser Aftheshine, heummmm pucettt banget akunyaa gegaraaa hujann(´◡‿ゝ◡`) Tapii last skafest seneng jugaaaa becausee maybe, with you?';
+      const hariJadi = 'WAW WAW WAWWW\nini dia BINTANG UTAMA AKHIR TAUN INIIII ＼(^o^)／ hari jadi kita hmzzzzzzzz. aku terima waktu di tempat makann karena kalo ga ku jawab, bisa sehariann disituuu╥﹏╥, padahal niatkukan mau di dpMall biar rada keren dikit karena UDAH DI TEMBAK DI DEPAN TERMINAL masa suruh diterima di tempat makan,HMZZZZZZZZZZ(•ˋ _ ˊ•), BENER BENER MEMORABLE (´◡‿ゝ◡`)Tapi setelah dari makan kita ke dpMall buat beli nailongg lucuuuu teruss bunganya juga baguss aku sukaaaaaa. Terima kasih udah jadi pacarku, sayangkuu ◝(⑅•ᴗ•⑅)◜..°♡';
+      const natal = 'Pertama kali dianterr, tapi sebagai my boyfriend hahayyy (ꈍᴗꈍ). Dianter mau ke temenkuu teyusss habis itu kita beli makann rocket chikennn nyam nyim nyummmm enakkk senengnya doubleee(◔‿◔)';
+
+      const items = [
+        { date: '10 Desember 2025', story: skafestD2 },
+        { date: '10 Desember 2025', story: skafestD2 },
+        { date: '11 Desember 2025', story: skafestD3 },
+        { date: '11 Desember 2025', story: skafestD3 },
+        { date: '11 Desember 2025', story: skafestD3 },
+        { date: '20 Desember 2025', story: hariJadi },
+        { date: '20 Desember 2025', story: hariJadi },
+        { date: '20 Desember 2025', story: hariJadi },
+        { date: '20 Desember 2025', story: hariJadi },
+        { date: '25 Desember 2025', story: natal }
+      ];
+
+      let index = 0;
+      let startX = 0;
+
+      function goTo(nextIndex) {
+        if (!track || !slides.length) return;
+        index = (nextIndex + slides.length) % slides.length;
+        track.style.transform = 'translateX(-' + (index * 100) + '%)';
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        if (tagEl) tagEl.textContent = items[index].date;
+        storyEl.textContent = items[index].story;
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => goTo(index + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+      slider.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      slider.addEventListener('touchend', (e) => {
+        const diffX = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diffX) > 40) {
+          goTo(diffX < 0 ? index + 1 : index - 1);
+        }
+      }, { passive: true });
+
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>

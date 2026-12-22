@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kenangan 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { align-items: flex-start; overflow-y: auto; padding: 36px 20px; }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(15, 38, 74, 0.2);
+      text-align: left;
+    }
+    .center { text-align: center; }
+    .card-box h1 { font-size: 24px; color: #16335b; margin-bottom: 6px; }
+    .period-list { display: flex; flex-direction: column; gap: 12px; }
+    .period-card {
+      display: block;
+      text-decoration: none;
+      background: #f4f9fe;
+      border: 1px solid #c9def2;
+      border-radius: 18px;
+      padding: 18px;
+      color: #16335b;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .period-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 38, 74, 0.12);
+    }
+    .period-tag { font-size: 12px; font-weight: 600; color: #2b5f9e; margin-bottom: 4px; }
+    .period-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .period-desc { font-size: 13px; color: #365070; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+  </div>
+
+  <main class="container">
+    <section class="card-box center">
+      <div class="badge">TAHUN 2026</div>
+      <h1>Babak Baru</h1>
+      <p class="subtitle" style="margin-bottom:0;">Lanjut Jalan, lanjut jajan, lanjut sayang.</p>
+    </section>
+
+    <section class="card-box period-list">
+      <a href="2026-1-4.html" class="period-card">
+        <div class="period-title">Januari – April 2026</div>
+        <p class="period-desc">Awal Perjalanan.</p>
+      </a>
+
+      <a href="2026-5-8.html" class="period-card">
+        <div class="period-title">Mei – Agustus 2026</div>
+        <p class="period-desc">Berjalan Bersamaa.</p>
+      </a>
+
+      <a href="2026-9-12.html" class="period-card">
+        <div class="period-title">September – Desember 2026</div>
+        <p class="period-desc">Bersama Untuk Menjadi Lebih Baik.</p>
+      </a>
+    </section>
+
+    <a href="beranda.html" class="btn-primary" style="text-align:center; text-decoration:none;">
+      ← Kembali ke Beranda
+    </a>
+  </main>
+</body>
+</html>

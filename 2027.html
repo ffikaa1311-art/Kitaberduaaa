@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tahun 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { align-items: flex-start; overflow-y: auto; padding: 36px 20px; }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(15, 38, 74, 0.2);
+      text-align: left;
+    }
+    .center { text-align: center; }
+    .card-box h1 { font-size: 24px; color: #16335b; margin-bottom: 6px; }
+
+    .period-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .period-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #d4e4f5;
+      text-decoration: none;
+      color: #16335b;
+      box-shadow: 0 10px 24px rgba(15, 38, 74, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .period-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(15, 38, 74, 0.18);
+    }
+    .period-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #16335b;
+      margin: 0 0 4px;
+    }
+    .period-meta {
+      font-size: 12.5px;
+      color: #4f6b8a;
+      margin: 0;
+    }
+    .period-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e6f0fa;
+      color: #2b5f9e;
+    }
+
+    .period-card.is-locked {
+      opacity: 0.72;
+      background: rgba(241, 246, 252, 0.9);
+      border-style: dashed;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .period-card.is-locked:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .period-card.is-locked .period-badge {
+      background: #dce5f0;
+      color: #4a627d;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+  </div>
+
+  <main class="container">
+    <section class="card-box center">
+      <div class="badge">TAHUN 2027</div>
+      <h1>Babak Selanjutnya</h1>
+      <p class="subtitle" style="margin-bottom:0;">Terbuka otomatis sesuai waktunya.</p>
+    </section>
+
+    <section class="period-list" id="periodList">
+      <a class="period-card" href="2027-1-4.html" data-unlock="2027-01-01T00:00:00+07:00">
+        <div>
+          <h2 class="period-title">Januari – April 2027</h2>
+          <p class="period-meta" data-status></p>
+        </div>
+        <span class="period-badge" data-badge>Buka</span>
+      </a>
+
+      <a class="period-card" href="2027-5-8.html" data-unlock="2027-05-01T00:00:00+07:00">
+        <div>
+          <h2 class="period-title">Mei – Agustus 2027</h2>
+          <p class="period-meta" data-status></p>
+        </div>
+        <span class="period-badge" data-badge>Buka</span>
+      </a>
+
+      <a class="period-card" href="2027-9-12.html" data-unlock="2027-09-01T00:00:00+07:00">
+        <div>
+          <h2 class="period-title">September – Desember 2027</h2>
+          <p class="period-meta" data-status></p>
+        </div>
+        <span class="period-badge" data-badge>Buka</span>
+      </a>
+    </section>
+
+    <a href="index.html" class="btn-primary" style="text-align:center; text-decoration:none;">
+      ← Kembali ke Beranda
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      const now = new Date();
+      const cards = document.querySelectorAll('.period-card[data-unlock]');
+
+      cards.forEach((card) => {
+        const unlockDate = new Date(card.dataset.unlock);
+        const statusEl = card.querySelector('[data-status]');
+        const badgeEl = card.querySelector('[data-badge]');
+        const isUnlocked = now >= unlockDate;
+
+        if (isUnlocked) {
+          card.classList.remove('is-locked');
+          card.removeAttribute('aria-disabled');
+          if (statusEl) statusEl.textContent = 'Sudah terbuka';
+          if (badgeEl) badgeEl.textContent = 'Buka →';
+        } else {
+          card.classList.add('is-locked');
+          card.setAttribute('aria-disabled', 'true');
+          card.addEventListener('click', (e) => e.preventDefault());
+
+          const formatted = unlockDate.toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          });
+
+          if (statusEl) statusEl.textContent = 'Terkunci · Terbuka ' + formatted;
+          if (badgeEl) badgeEl.textContent = '🔒 Terkunci';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

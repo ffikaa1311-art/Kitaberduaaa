@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Januari - April 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { align-items: flex-start; overflow-y: auto; padding: 36px 20px; }
+    .container { position: relative; z-index: 1; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(15, 38, 74, 0.2);
+      text-align: left;
+    }
+    .center { text-align: center; }
+    .tag { font-size: 12px; font-weight: 600; color: #2b5f9e; margin-bottom: 8px; }
+    .card-box h1 { font-size: 24px; color: #16335b; margin-bottom: 6px; }
+
+    .story {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #365070 !important;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .media-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #152d52;
+      border: 1px solid #c9def2;
+      margin-bottom: 10px;
+      touch-action: pan-y;
+      transition: aspect-ratio 0.25s ease;
+    }
+    .media-slider.landscape-active {
+      aspect-ratio: 4 / 3;
+    }
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #152d52;
+    }
+    .slide-item img,
+    .slide-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slide-item.is-landscape img,
+    .slide-item.is-landscape video {
+      object-fit: contain;
+    }
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(15, 38, 74, 0.65);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+    .slide-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: #bdd4ec;
+      cursor: pointer;
+    }
+    .slide-dot.active {
+      width: 18px;
+      background: #2b5f9e;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <section class="card-box center">
+      <div class="badge">JANUARI - APRIL 2026</div>
+      <h1>Awal Tahun 2026</h1>
+      <p class="subtitle" style="margin-bottom:0;">Kumpulan cerita manis dari awal tahun.</p>
+    </section>
+
+    <!-- Bagan 1: Januari (7 Slide) -->
+    <section class="card-box">
+      <div class="tag" id="januariTag">16 Januari 2026</div>
+
+      <div class="media-slider" id="januariSlider">
+        <div class="slides-track">
+          <div class="slide-item"><img src="2026/j1.jpg" alt="Januari 2026 - Slide 1" /></div>
+          <div class="slide-item"><img src="2026/j2.jpg" alt="Januari 2026 - Slide 2" /></div>
+          <div class="slide-item"><img src="2026/j3.jpg" alt="Januari 2026 - Slide 3" /></div>
+          <div class="slide-item"><img src="2026/j4.jpg" alt="Januari 2026 - Slide 4" /></div>
+          <div class="slide-item"><img src="2026/j5.jpg" alt="Januari 2026 - Slide 5" /></div>
+          <div class="slide-item"><img src="2026/j6.jpg" alt="Januari 2026 - Slide 6" /></div>
+          <div class="slide-item"><img src="2026/j7.jpg" alt="Januari 2026 - Slide 7" /></div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="januariDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 3"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 4"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 5"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 6"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 7"></button>
+      </div>
+
+      <p class="story" id="januariStory"></p>
+    </section>
+
+    <!-- Bagan 2: Februari (5 Slide) -->
+    <section class="card-box">
+      <div class="tag" id="februariTag">1 Februari 2026</div>
+
+      <div class="media-slider" id="februariSlider">
+        <div class="slides-track">
+          <div class="slide-item"><img src="2026/f1.jpg" alt="1 Februari 2026" /></div>
+          <div class="slide-item"><img src="2026/f2.jpg" alt="8 Februari 2026" /></div>
+          <div class="slide-item"><img src="2026/f3.jpg" alt="14 Februari 2026" /></div>
+          <div class="slide-item"><img src="2026/f4.jpg" alt="18 Februari 2026" /></div>
+          <div class="slide-item"><img src="2026/f5.jpg" alt="26 Februari 2026" /></div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="februariDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 3"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 4"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 5"></button>
+      </div>
+
+      <p class="story" id="februariStory"></p>
+    </section>
+
+    <!-- Bagan 3: Maret (6 Slide) -->
+    <section class="card-box">
+      <div class="tag" id="maretTag">1 Maret 2026</div>
+
+      <div class="media-slider" id="maretSlider">
+        <div class="slides-track">
+          <div class="slide-item">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/m1.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/m2.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/m3.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item"><img src="2026/m4.jpg" alt="18 Maret 2026" /></div>
+          <div class="slide-item"><img src="2026/m5.jpg" alt="25 Maret 2026" /></div>
+          <div class="slide-item"><img src="2026/m6.jpg" alt="28 Maret 2026" /></div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="maretDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 3"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 4"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 5"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 6"></button>
+      </div>
+
+      <p class="story" id="maretStory"></p>
+    </section>
+
+    <!-- Bagan 4: April (9 Slide, Campuran Foto & Video) -->
+    <section class="card-box">
+      <div class="tag" id="aprilTag">11 April 2026</div>
+
+      <div class="media-slider" id="aprilSlider">
+        <div class="slides-track">
+          <div class="slide-item"><img src="2026/a1.jpg" alt="11 April 2026 - Slide 1" /></div>
+          <div class="slide-item"><img src="2026/a2.jpg" alt="11 April 2026 - Slide 2" /></div>
+          <div class="slide-item"><img src="2026/a3.jpg" alt="11 April 2026 - Slide 3" /></div>
+          <div class="slide-item">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/a4.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/a5.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/a6.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item is-landscape">
+            <video controls preload="metadata" playsinline>
+              <source src="2026/a7.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="slide-item"><img src="2026/a8.jpg" alt="29 April 2026" /></div>
+          <div class="slide-item"><img src="2026/a9.jpg" alt="30 April 2026" /></div>
+        </div>
+        <button type="button" class="slide-btn prev" aria-label="Slide sebelumnya">‹</button>
+        <button type="button" class="slide-btn next" aria-label="Slide berikutnya">›</button>
+      </div>
+
+      <div class="slide-dots" id="aprilDots">
+        <button type="button" class="slide-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 2"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 3"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 4"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 5"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 6"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 7"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 8"></button>
+        <button type="button" class="slide-dot" aria-label="Slide 9"></button>
+      </div>
+
+      <p class="story" id="aprilStory"></p>
+    </section>
+
+    <a href="2026.html" class="btn-primary" style="text-align:center; text-decoration:none;">
+      ← Kembali ke 2026
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      function initSlider(config) {
+        const slider = document.getElementById(config.sliderId);
+        const dotsWrap = document.getElementById(config.dotsId);
+        const tagEl = document.getElementById(config.tagId);
+        const storyEl = document.getElementById(config.storyId);
+        if (!slider || !dotsWrap || !storyEl) return;
+
+        const track = slider.querySelector('.slides-track');
+        const slides = track ? Array.from(track.children) : [];
+        const dots = dotsWrap.querySelectorAll('.slide-dot');
+        const prevBtn = slider.querySelector('.prev');
+        const nextBtn = slider.querySelector('.next');
+        let index = 0;
+        let startX = 0;
+
+        function pauseAllVideos(exceptIndex) {
+          slides.forEach((slide, i) => {
+            if (i === exceptIndex) return;
+            const vid = slide.querySelector('video');
+            if (vid) vid.pause();
+          });
+        }
+
+        function syncRatio(activeIndex) {
+          const activeSlide = slides[activeIndex];
+          if (!activeSlide) return;
+          slider.classList.toggle('landscape-active', activeSlide.classList.contains('is-landscape'));
+        }
+
+        function goTo(nextIndex) {
+          if (!track || !slides.length) return;
+          index = (nextIndex + slides.length) % slides.length;
+          track.style.transform = 'translateX(-' + (index * 100) + '%)';
+          dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+          if (tagEl) tagEl.textContent = config.items[index].date;
+          storyEl.textContent = config.items[index].story;
+          pauseAllVideos(index);
+          syncRatio(index);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goTo(index + 1));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+        slider.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        slider.addEventListener('touchend', (e) => {
+          const diffX = e.changedTouches[0].clientX - startX;
+          if (Math.abs(diffX) > 40) {
+            goTo(diffX < 0 ? index + 1 : index - 1);
+          }
+        }, { passive: true });
+
+        goTo(0);
+      }
+
+      const ultahStory = 'Ini habis makann butterhub sama sayangku yeay yeayyy yipiii (≧▽≦) tapi sebelum makann aku dikasih hadiahh ulang tahun paling ISTIMEWAAAA nailong samaa buku yang isinya gemesh gemeshhhhh YEAYY teyusss kita sepakat buat namain nailongnya "MENUL" (^o^)/ haylooooo menulll selamat datangg di kehidupan kamiiii o(〃＾▽＾〃)o. SENENG SENENG SENENGGG BANGETTTT HEPII YIPI YIPIII YEAYYY. Terimakasih sayangkuu untuk hadiah istimewanyaaa(*´˘`*)♡';
+      const helmStory = 'Kalo inii(╯︵╰,) habis maem geprek tiba tiba KACA HELMNYA lepasss ⋌༼ •̀ ⌂ •́ ༽⋋ SEBEL SEBEL SEBELLL. Tapi sebelnya mengurang dikit soalnya lagi dibenerin pacar akuu(ꈍᴗꈍ) ya walaupun tetep ngga bisa';
+
+      initSlider({
+        sliderId: 'januariSlider',
+        dotsId: 'januariDots',
+        tagId: 'januariTag',
+        storyId: 'januariStory',
+        items: [
+          { date: '16 Januari 2026', story: ultahStory },
+          { date: '16 Januari 2026', story: ultahStory },
+          { date: '16 Januari 2026', story: ultahStory },
+          { date: '16 Januari 2026', story: ultahStory },
+          { date: '16 Januari 2026', story: ultahStory },
+          { date: '16 Januari 2026', story: ultahStory },
+          { date: '16 Januari 2026', story: helmStory }
+        ]
+      });
+
+      initSlider({
+        sliderId: 'februariSlider',
+        dotsId: 'februariDots',
+        tagId: 'februariTag',
+        storyId: 'februariStory',
+        items: [
+          { date: '1 Februari 2026', story: 'Pulang PKL pulang sekolah langsung gasss mie ayammm lezat (☆▽☆)' },
+          { date: '8 Februari 2026', story: 'Hari ini kita mainnnn ke Queen City Mall. Disana kita menikmati liat liatt beli minummm ya sekalian cuci mata liat barang barang lucuuu(ꈍᴗꈍ) terus pulangnya seperti biasa MIE AYAM NYAM ＼(^o^)／' },
+          { date: '14 Februari 2026', story: 'HARI VALENTINE. hmssss siapa sangka dapat bunga sama coklat kann jadi enakkkk(ꈍᴗꈍ) teruss aku dapat boneka baru kita beri nama "CIMIT" hawlooooo cimit kecyillllll imut gemesh gemesh(〃＾▽＾〃)o. Terima kasih sayangg buat buketnya, happyyyyy' },
+          { date: '18 Februari 2026', story: 'Teng teng tengggggg, waktunya seblakkkkkkk. nyam nyam nyamnnn＼(^o^)／.Seblak legenddd seblak jadul uenakkkkkkkk, tapi kalo kata sayang Sangkuriang masih tetep pemenangnya hmzzzzzz(ꈍᴗꈍ)' },
+          { date: '26 Februari 2026', story: 'PERTAMA KALI BUKBERR. YEAY. Kita berbuka sama pecel lele peleburann, emmmm enakkkkk(✯ᴗ✯) habis berbuka kita lanjut jalan jalannnn, senengg bangettt. Jadi mau lagiii pecel lelenyaaa. Terima Kasih sayangg buat bukberr pertama kitaa' }
+        ]
+      });
+
+      initSlider({
+        sliderId: 'maretSlider',
+        dotsId: 'maretDots',
+        tagId: 'maretTag',
+        storyId: 'maretStory',
+        items: [
+          { date: '1 Maret 2026', story: 'inii kita jalan jalannnnn terus malemnya ke kota lamaaa photobooth yang lagi viralll asikkkkkkk＼(^o^)／' },
+          { date: '12 Maret 2026', story: 'YEAYYY PERTAMA KALI DIJEMPUT SAYANG PAS PKLLL SENENGGG BANGETTTTTTT pulang nya maem nasi sama kwetiau goreng terus lanjut pasar malemmo(〃＾▽＾〃)o sukaaaaaa seruuuu' },
+          { date: '16 Maret 2026', story: 'DUA KALI DI JEMPUT SENENGGG BANGETT BANGET BANGETTTTTTTTT, TERIMAKASIH SAYANGKU. Kita pulangnya beli mie ayammmmm nyam nyim nyummmmmmm✧⁠◝⁠(⁠⁰⁠▿⁠⁰⁠)⁠◜⁠✧' },
+          { date: '18 Maret 2026', story: 'Jalan jalan sambil ngabuburit bosqq<(￣︶￣)>' },
+          { date: '25 Maret 2026', story: 'habis ngebaksooi enakkkkk terus lanjut sotooo di Bandungan tapi ternyata aku kurang sukaaa(╯︵╰,)aneh teksturnya' },
+          { date: '28 Maret 2026', story: 'Kitaaa pergi jalan jalannnn sambil nyari maemmm yang nemu di vidtok(ꈍᴗꈍ) namanya waroengtokyo ramen, jujurr enakkk nagih mauu lagiiiii hmssssss ╥﹏╥' }
+        ]
+      });
+
+      const prauStory = 'HAPPT BIRTHDAY SAYANGKU, KADO PERTAMA HIKING PERTAMA YEAYYYYY. PRAUU gunung pertama aku sekaligus gunung pertama sayangg. Semoga di Ulang tahun yang ke 18 ini sayang tumbuh menjadi  seseorang yang lebih baik dari taun sebelumnya, sehat, panjang umur, dimudahkan dan di lancarkan segala urusannya. Menjadi pribadi yang lebih sabarr dan segala keinginan sayang bisa dipermudah dan terwujud. aamiin. Selamat pendakian 2.590 MDPL sayangg, di tunggu pendakian selanjutnya o(〃＾▽＾〃)o';
+
+      initSlider({
+        sliderId: 'aprilSlider',
+        dotsId: 'aprilDots',
+        tagId: 'aprilTag',
+        storyId: 'aprilStory',
+        items: [
+          { date: '11 April 2026', story: prauStory },
+          { date: '11 April 2026', story: prauStory },
+          { date: '11 April 2026', story: prauStory },
+          { date: '13 April 2026', story: 'Last ketemu pas di pkl kitaaa makan butterhub lagi yang murah nan lezatt nyamm nyammm, kita keliling keliling semarang pas mau pulang baru inget kuncinya ketinggalan di mushola༼;´༎ຶ ۝ ༎ຶ༽' },
+          { date: '21 April 2026', story: 'Selamat Hari Kartiniiii, kartininya didampingi kartono ᕦ(ᐛ)ᕡ sempetin photobooth dulu sebelum wisudaaa' },
+          { date: '28 April 2026', story: 'Pulang sekolah, ayam geprek bakar dulu dong<(￣︶￣)>' },
+          { date: '28 April 2026', story: 'waduhhhhhhhhhhh video spesial unboxing kadooo checkkkk(◔‿◔)' },
+          { date: '29 April 2026', story: 'pulang sekolah waktunya makann mie ayammmmmm heummmmmmmm' },
+          { date: '30 April 2026', story: 'fotoo dulu sebelum naspad menghadangg. Terimakasih alip udah motoin kita lagi(´◡‿ゝ◡`)' }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>

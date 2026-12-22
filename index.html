@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary</title>
+  <!-- Font Poppins dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Hiasan background -->
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="shape s4"></div>
+  </div>
+
+  <main class="card" id="mainCard">
+    <!-- BAGIAN 1: Tampilan Awal (Tombol Masuk) -->
+    <section id="welcomeSection">
+      <div class="badge">20 • 12 • 2025</div>
+      <div class="icon-wrap">💙</div>
+      <h1>Halo, Sayang</h1>
+      <p class="subtitle">
+        Aku bikin ruang kecil ini khusus buat kita berdua. Yuk masuk untuk lihat isinya!
+      </p>
+      <button class="btn-primary" onclick="tampilkanPassword()">Masuk</button>
+    </section>
+
+    <!-- BAGIAN 2: Tampilan Input Password -->
+    <section id="passwordSection" class="hidden">
+      <div class="badge">Halaman Terkunci</div>
+      <div class="icon-wrap">🔐</div>
+      <h1>Masukkan Password</h1>
+      <p class="subtitle">
+        Biar cuma kita yang bisa buka, masukin tanggal spesial kita dulu ya.
+      </p>
+
+      <form onsubmit="cekPassword(event)">
+        <div class="input-group">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="••••••"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+        </div>
+        <p class="hint">Clue: DDMMYY</p>
+        <p class="error-msg" id="errorMsg"></p>
+        <button type="submit" class="btn-primary">Buka Sekarang</button>
+      </form>
+
+      <button class="btn-link" onclick="kembaliKeAwal()">← Kembali</button>
+    </section>
+  </main>
+
+  <script>
+    const PASSWORD_BENAR = "201225";
+
+    function tampilkanPassword() {
+      document.getElementById("welcomeSection").classList.add("hidden");
+      document.getElementById("passwordSection").classList.remove("hidden");
+      document.getElementById("passwordInput").focus();
+    }
+
+    function kembaliKeAwal() {
+      document.getElementById("passwordSection").classList.add("hidden");
+      document.getElementById("welcomeSection").classList.remove("hidden");
+      document.getElementById("errorMsg").textContent = "";
+      document.getElementById("passwordInput").value = "";
+    }
+
+    function cekPassword(event) {
+      event.preventDefault();
+      const input = document.getElementById("passwordInput").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+      const card = document.getElementById("mainCard");
+
+      if (input === PASSWORD_BENAR) {
+        errorMsg.style.color = "#1f7a4c";
+        errorMsg.textContent = "Password benar! Mengalihkan...";
+        // Arahkan ke halaman berikutnya setelah password benar
+        setTimeout(() => {
+          window.location.href = "beranda.html";
+        }, 600);
+      } else {
+        errorMsg.style.color = "#c93b4b";
+        errorMsg.textContent = "Password salah, coba ingat-ingat lagi ya!";
+        card.classList.remove("shake");
+        void card.offsetWidth; // reset animasi
+        card.classList.add("shake");
+        document.getElementById("passwordInput").value = "";
+        document.getElementById("passwordInput").focus();
+      }
+    }
+  </script>
+</body>
+</html>

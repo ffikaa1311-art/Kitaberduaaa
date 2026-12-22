@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Capsule • Kisah Kita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 36px 20px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px rgba(15, 38, 74, 0.18);
+      text-align: left;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .box h1 {
+      font-size: 24px;
+      color: #16335b;
+      margin-bottom: 4px;
+    }
+
+    .box h2 {
+      font-size: 16.5px;
+      color: #16335b;
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e6f0fa;
+      color: #214e87;
+    }
+
+    .pill.locked {
+      background: #eef2f7;
+      color: #5b728c;
+    }
+
+    .mood-picker {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .mood-btn {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1.5px solid #d2e3f4;
+      background: #f7fbff;
+      color: #16335b;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mood-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .mood-btn.active.happy {
+      background: linear-gradient(135deg, #214e87, #4b86c8);
+      border-color: #214e87;
+      color: #ffffff;
+    }
+
+    .mood-btn.active.sad {
+      background: linear-gradient(135deg, #3b6998, #6c95bd);
+      border-color: #3b6998;
+      color: #ffffff;
+    }
+
+    .input-note {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #d2e3f4;
+      background: #ffffff;
+      color: #16335b;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .input-note:focus {
+      border-color: #3a73b8;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #5c789a;
+    }
+
+    .btn-save {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #214e87, #4b86c8);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(33, 78, 135, 0.22);
+    }
+
+    .notice-box {
+      background: #f2f7fc;
+      border: 1.5px dashed #b9d2eb;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 13px;
+      color: #425d7d;
+      text-align: center;
+    }
+
+    .wrapped-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: #f3f8fd;
+      border: 1px solid #d7e7f7;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 21px;
+      font-weight: 700;
+      color: #1b3b6f;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: #5c789a;
+    }
+
+    .bar-wrap {
+      height: 10px;
+      border-radius: 999px;
+      background: #dce8f5;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .bar-happy {
+      height: 100%;
+      background: linear-gradient(90deg, #214e87, #4b86c8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-item {
+      background: #f9fcff;
+      border: 1px solid #dce9f6;
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .entry-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .entry-tag.senang {
+      background: #e3f1fc;
+      color: #1d4e89;
+    }
+
+    .entry-tag.sedih {
+      background: #edf2f7;
+      color: #4a627d;
+    }
+
+    .entry-note {
+      font-size: 13.5px;
+      color: #16335b;
+      margin: 0 0 3px;
+      word-break: break-word;
+    }
+
+    .entry-date {
+      font-size: 11px;
+      color: #6f88a5;
+    }
+
+    .btn-del {
+      border: 0;
+      background: transparent;
+      color: #7c93ad;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .btn-del:hover {
+      color: #c53030;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1d4e89;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .footer-nav {
+      text-align: center;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <section class="box center">
+      <div class="badge">REKAP RASA KITA BERDUA</div>
+      <h1>Mood Capsule</h1>
+      <p class="subtitle" style="margin-bottom: 0;">Satu rasa, satu kalimat.</p>
+    </section>
+
+    <!-- Form Input -->
+    <section class="box">
+      <div class="wrapped-top">
+        <h2>Isi Kapsul</h2>
+        <span class="pill locked" id="pillInput">Terkunci</span>
+      </div>
+
+      <div id="inputLockedNotice" class="notice-box" style="display:none;">
+        Mood Capsule baru dibuka mulai <strong>1 Januari 2027</strong>.
+      </div>
+
+      <form id="moodForm">
+        <div class="mood-picker">
+          <button type="button" class="mood-btn happy" data-mood="senang">😊 Senang</button>
+          <button type="button" class="mood-btn sad" data-mood="sedih">😔 Sedih</button>
+        </div>
+
+        <input
+          type="text"
+          id="noteInput"
+          class="input-note"
+          maxlength="140"
+          placeholder="Tulis satu kalimat singkat..."
+          autocomplete="off"
+        />
+
+        <div class="form-footer">
+          <span id="entryCounterText">0 kapsul tersimpan</span>
+          <span id="charCount">0 / 140</span>
+        </div>
+
+        <button type="submit" class="btn-save" id="btnSave">Simpan ke Kapsul</button>
+        <div class="feedback" id="feedback"></div>
+      </form>
+    </section>
+
+    <!-- BAGAN 1: 1 Januari - 20 Juni (buka 20-30 Juni mulai 2027) -->
+    <section class="box">
+      <div class="wrapped-top">
+        <h2>1 Jan – 20 Jun</h2>
+        <span class="pill locked" id="pillP1">Privat</span>
+      </div>
+
+      <div id="noticeP1" class="notice-box">
+        Persentase dan kalimat masih diprivat.<br />
+        Kebuka tiap tanggal <strong>20–30 Juni</strong> (mulai 2027).
+      </div>
+
+      <div id="contentP1" style="display:none;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="happyPctP1">0%</div>
+            <div class="stat-label" id="happyCountP1">Senang (0)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="sadPctP1">0%</div>
+            <div class="stat-label" id="sadCountP1">Sedih (0)</div>
+          </div>
+        </div>
+        <div class="bar-wrap"><div class="bar-happy" id="happyBarP1"></div></div>
+        <div class="entry-list" id="listP1"></div>
+      </div>
+    </section>
+
+    <!-- BAGAN 2: 21 Juni - 30 Desember (buka 20-30 Desember mulai 2027) -->
+    <section class="box">
+      <div class="wrapped-top">
+        <h2>21 Jun – 30 Des</h2>
+        <span class="pill locked" id="pillP2">Privat</span>
+      </div>
+
+      <div id="noticeP2" class="notice-box">
+        Persentase dan kalimat masih diprivat.<br />
+        Kebuka tiap tanggal <strong>20–30 Desember</strong> (mulai 2027).<br />
+        <small style="color:#6f88a5;">Semua isi otomatis terhapus tanggal 31 Desember.</small>
+      </div>
+
+      <div id="contentP2" style="display:none;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="happyPctP2">0%</div>
+            <div class="stat-label" id="happyCountP2">Senang (0)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="sadPctP2">0%</div>
+            <div class="stat-label" id="sadCountP2">Sedih (0)</div>
+          </div>
+        </div>
+        <div class="bar-wrap"><div class="bar-happy" id="happyBarP2"></div></div>
+        <div class="entry-list" id="listP2"></div>
+      </div>
+    </section>
+
+    <div class="footer-nav">
+      <a href="beranda.html" class="btn-link">← Kembali ke Beranda</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "kisah_kita_mood_capsule_v3";
+      const UNLOCK_AT = new Date("2027-01-01T00:00:00+07:00").getTime();
+      const START_YEAR = 2027;
+
+      const now = new Date();
+      const isCapsuleUnlocked = Date.now() >= UNLOCK_AT;
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth(); // 0 = Jan, 5 = Jun, 11 = Des
+      const currentDay = now.getDate();
+
+      function cleanupExpiredEntries() {
+        const isDec31 = currentMonth === 11 && currentDay === 31;
+        if (isDec31) {
+          localStorage.removeItem(STORAGE_KEY);
+          return [];
+        }
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (!Array.isArray(parsed)) return [];
+          const filtered = parsed.filter((e) => Number(e.year) >= START_YEAR);
+          if (filtered.length !== parsed.length) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+          }
+          return filtered;
+        } catch {
+          return [];
+        }
+      }
+
+      function getCurrentPeriodKey() {
+        if (currentMonth < 5 || (currentMonth === 5 && currentDay <= 20)) {
+          return "p1";
+        }
+        return "p2";
+      }
+
+      function isP1ScheduleOpen() {
+        return currentMonth === 5 && currentDay >= 20 && currentDay <= 30;
+      }
+
+      function isP2ScheduleOpen() {
+        return currentMonth === 11 && currentDay >= 20 && currentDay <= 30;
+      }
+
+      let selectedMood = "";
+
+      const pillInput = document.getElementById("pillInput");
+      const inputLockedNotice = document.getElementById("inputLockedNotice");
+      const moodForm = document.getElementById("moodForm");
+      const noteInput = document.getElementById("noteInput");
+      const charCount = document.getElementById("charCount");
+      const entryCounterText = document.getElementById("entryCounterText");
+      const feedback = document.getElementById("feedback");
+      const moodButtons = document.querySelectorAll(".mood-btn");
+
+      function saveEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      function renderInputState() {
+        if (!isCapsuleUnlocked) {
+          pillInput.textContent = "Terkunci";
+          pillInput.classList.add("locked");
+          inputLockedNotice.style.display = "block";
+          moodForm.style.display = "none";
+        } else {
+          pillInput.textContent = "Aktif";
+          pillInput.classList.remove("locked");
+          inputLockedNotice.style.display = "none";
+          moodForm.style.display = "block";
+        }
+      }
+
+      function renderPeriod(periodKey, entries, isScheduledOpen) {
+        const suffix = periodKey === "p1" ? "P1" : "P2";
+        const pill = document.getElementById(`pill${suffix}`);
+        const notice = document.getElementById(`notice${suffix}`);
+        const content = document.getElementById(`content${suffix}`);
+        const listEl = document.getElementById(`list${suffix}`);
+
+        const scheduleText =
+          periodKey === "p1"
+            ? "Kebuka tiap tanggal <strong>20–30 Juni</strong> (mulai 2027)."
+            : "Kebuka tiap tanggal <strong>20–30 Desember</strong> (mulai 2027).<br /><small style=\"color:#6f88a5;\">Semua isi otomatis terhapus tanggal 31 Desember.</small>";
+
+        if (isCapsuleUnlocked && isScheduledOpen) {
+          pill.textContent = "Terbuka";
+          pill.classList.remove("locked");
+          notice.style.display = "none";
+          content.style.display = "block";
+        } else {
+          pill.textContent = "Privat";
+          pill.classList.add("locked");
+          notice.innerHTML = `Persentase dan kalimat masih diprivat.<br />${scheduleText}`;
+          notice.style.display = "block";
+          content.style.display = "none";
+        }
+
+        const filtered = entries
+          .filter((e) => e.period === periodKey)
+          .sort((a, b) => b.createdAt - a.createdAt);
+
+        const happyCount = filtered.filter((e) => e.mood === "senang").length;
+        const sadCount = filtered.filter((e) => e.mood === "sedih").length;
+        const total = filtered.length;
+        const happyPct = total ? Math.round((happyCount / total) * 100) : 0;
+        const sadPct = total ? 100 - happyPct : 0;
+
+        document.getElementById(`happyPct${suffix}`).textContent = `${happyPct}%`;
+        document.getElementById(`sadPct${suffix}`).textContent = `${sadPct}%`;
+        document.getElementById(`happyCount${suffix}`).textContent = `Senang (${happyCount})`;
+        document.getElementById(`sadCount${suffix}`).textContent = `Sedih (${sadCount})`;
+        document.getElementById(`happyBar${suffix}`).style.width = `${happyPct}%`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="notice-box">Belum ada kapsul di periode ini.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((item) => {
+            const safeNote = item.note
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;");
+            const dateStr = new Date(item.createdAt).toLocaleDateString("id-ID", {
+              day: "numeric",
+              month: "short",
+              year: "numeric"
+            });
+            const tagText = item.mood === "senang" ? "😊 Senang" : "😔 Sedih";
+
+            return `
+              <div class="entry-item">
+                <div>
+                  <span class="entry-tag ${item.mood}">${tagText}</span>
+                  <p class="entry-note">"${safeNote}"</p>
+                  <span class="entry-date">${dateStr}</span>
+                </div>
+                <button type="button" class="btn-del" data-id="${item.id}" title="Hapus">✕</button>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".btn-del").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const remaining = cleanupExpiredEntries().filter((e) => e.id !== id);
+            saveEntries(remaining);
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        const entries = cleanupExpiredEntries();
+        entryCounterText.textContent = `${entries.length} kapsul tersimpan`;
+        renderInputState();
+        renderPeriod("p1", entries, isP1ScheduleOpen());
+        renderPeriod("p2", entries, isP2ScheduleOpen());
+      }
+
+      moodButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedMood = btn.dataset.mood;
+          moodButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          feedback.textContent = "";
+        });
+      });
+
+      noteInput.addEventListener("input", () => {
+        charCount.textContent = `${noteInput.value.length} / 140`;
+      });
+
+      moodForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isCapsuleUnlocked) return;
+
+        const note = noteInput.value.trim();
+        if (!selectedMood) {
+          feedback.textContent = "Pilih dulu senang atau sedih.";
+          return;
+        }
+        if (!note) {
+          feedback.textContent = "Tulis satu kalimat singkat dulu ya.";
+          return;
+        }
+
+        const entries = cleanupExpiredEntries();
+        const period = getCurrentPeriodKey();
+
+        entries.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          mood: selectedMood,
+          note,
+          period,
+          year: currentYear,
+          createdAt: Date.now()
+        });
+        saveEntries(entries);
+
+        noteInput.value = "";
+        charCount.textContent = "0 / 140";
+        selectedMood = "";
+        moodButtons.forEach((b) => b.classList.remove("active"));
+
+        const label = period === "p1" ? "1 Jan – 20 Jun" : "21 Jun – 30 Des";
+        feedback.textContent = `Tersimpan di bagan ${label}!`;
+
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
